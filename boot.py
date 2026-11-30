@@ -27,7 +27,8 @@ if button_pin is not None:
 		if mode == modes.MODE_DRIVE and modes.was_requested():
 			drive_enabled = True
 		elif mode in (modes.MODE_DEV, modes.MODE_DRIVE, modes.MODE_UNKNOWN):
-			# This was not requested from software so reset it
+			# Drive was not requested from software (handled above);
+			# Dev/Unknown are reset here regardless of the request flag
 			modes.set_mode(modes.MODE_MENU)
 	else:
 		# Button pressed: Dev Mode
